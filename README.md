@@ -2,6 +2,8 @@
 
 可交互的宠物贴纸收集应用，按 V2 交互方案实现。
 
+[在线体验](https://xuanerxx777.github.io/xiaobao-home/)
+
 ## 使用
 
 打开网站后，默认进入贴纸收集墙。
@@ -15,7 +17,7 @@
 
 ## 本地运行
 
-直接使用现代浏览器打开 `index.html`，或运行：
+本仓库是经过资源优化的线上版本。请在项目目录运行：
 
 ```sh
 python3 -m http.server 8000
@@ -23,7 +25,7 @@ python3 -m http.server 8000
 
 访问 `http://localhost:8000`。
 
-图片、样式、脚本已内嵌，无需安装依赖。
+纯静态应用，无需安装依赖。请保留与 `index.html` 同目录下的两张 `reference` 图片。
 
 ## 数据与能力
 
