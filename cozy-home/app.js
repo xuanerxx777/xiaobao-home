@@ -1,4 +1,4 @@
-import { createMobileScene } from './scene.js';
+import { createMobileScene } from './scene.js?v=3d-1';
 
 const $ = (selector,root=document) => root.querySelector(selector);
 const $$ = (selector,root=document) => [...root.querySelectorAll(selector)];
@@ -10,7 +10,7 @@ const STORAGE='xiaobao-mobile-home-v2';
 const DEFAULT={pet:{name:'布丁',age:2,weight:12.5},leaves:32,theme:'wood',night:false,walked:false,collar:true,camera:true,water:true,feeder:false,notifications:true,zone:300,memories:[],records:[],events:[],rewards:[],displayed:null};
 let data;
 try{data={...structuredClone(DEFAULT),...JSON.parse(localStorage.getItem(STORAGE)||'{}')};}catch{data=structuredClone(DEFAULT);}
-let engine,route='home',scenario='sleep',modalCleanup=null,modalReturnFocus=null,toastTimer,speechTimer,pendingCapture=null,stickerColor='#fffdf1',memoryFilter='all',momentFilter='all';
+let engine,route='home',scenario='active',modalCleanup=null,modalReturnFocus=null,toastTimer,speechTimer,pendingCapture=null,stickerColor='#fffdf1',memoryFilter='all',momentFilter='all';
 const art=[];
 const seedMemories=[
   {id:'seed-0',title:'阳光下的小耳朵',kind:'photo',date:'今天 10:42',bg:'#eee1bd'},
@@ -56,13 +56,14 @@ function setRoute(value){
   if(!['home','moments','mine'].includes(value))return;
   closeModal();route=value;
   $$('.page-view').forEach(p=>p.hidden=p.id!==`${value}-page`);
+  engine?.setVisible(value==='home');
   $$('[data-route]').forEach(b=>{const active=b.dataset.route===value;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
   if(value==='moments')renderMoments();if(value==='mine')renderMine();window.scrollTo({top:0,behavior:'instant'});
 }
 function updateStatus(){
-  const offline=isOffline();const title=offline?'等一等，布丁的小消息':scenario==='sleep'?`${data.pet.name}在做一个甜甜的梦`:`${data.pet.name}的日常，正在好好发生`;
+  const offline=isOffline();const title=offline?'等一等，布丁的小消息':scenario==='sleep'?`${data.pet.name}正在安静地休息`:`${data.pet.name}在小屋里慢慢溜达`;
   $('#pet-state-title').textContent=title;
-  $('#pet-state-subtitle').textContent=offline?'小屋保留着最近的样子，等它重新连上。':scenario==='sleep'?'睡得很安心，像一只软软的小面包。':'小小的脚步，也是认真生活的证据。';
+  $('#pet-state-subtitle').textContent=offline?'小屋保留着最近的样子，等它重新连上。':scenario==='sleep'?'睡得很安心，像一只软软的小面包。':'左右拖动看看小屋，点点地面陪它走走。';
   $('#room-name').textContent=`${data.pet.name}的小屋`;
   $('#room-status-copy').textContent=offline?'项圈离线 · 最后同步 11:28':scenario==='sleep'?'在家 · 正在休息':'在家 · 日常活动';
   $('#live-label').textContent=offline?'项圈离线':'项圈在线';$('#live-dot').style.background=offline?'#b89d76':'#8ca26a';
@@ -98,7 +99,8 @@ function react(kind,fromCamera=false){
 function showCamera(source='home'){
   const offline=!data.camera||(source==='pet'&&isOffline());
   engine?.setCameraSource(source);
-  openModal('悄悄看它一眼','你的牵挂，有了一个小小的窗口。',`<div class="camera-source-tabs tabs"><button class="tab ${source==='home'?'active':''}" data-action="camera-source" data-source="home">${icon('home')} 家中视角</button><button class="tab ${source==='pet'?'active':''}" data-action="camera-source" data-source="pet">${icon('paw')} 宠物视角</button></div><div class="camera-view ${source==='pet'?'pet-perspective':''}">${offline?`<div class="camera-offline">${icon('wifi')}<h3>这个视角暂时离线</h3><p>连接设备之后，再来看看它。</p>${button('管理设备','devices','cream')}</div>`:`<img class="camera-feed-art" src="${source==='pet'?'assets/pet-view.jpg':'assets/cozy-room.jpg'}" alt="${source==='home'?'家中摄像头示例画面':'宠物高度的视角示例画面'}" onerror="this.src='assets/cozy-room.jpg';this.onerror=null"><span class="camera-watermark"><i></i> 画面演示</span><span class="camera-timestamp">12月11日 ${timeNow()}</span><span class="camera-caption">${source==='home'?'布丁的小屋，今天也很温柔':'从布丁的高度，看看它的小世界'}</span>`}</div><div class="camera-bottom">${button(`${icon('camera')} 抓拍瞬间`,'capture','primary',offline?'disabled':'')}${button(`${icon('sound')} 轻声呼唤`,'camera-call','cream',offline||isOffline()?'disabled':'')}</div><p class="camera-controls-note">示例画面 · 尚未连接真实摄像头</p>`);
+  openModal('悄悄看它一眼','你的牵挂，有了一个小小的窗口。',`<div class="camera-source-tabs tabs"><button class="tab ${source==='home'?'active':''}" data-action="camera-source" data-source="home">${icon('home')} 家中视角</button><button class="tab ${source==='pet'?'active':''}" data-action="camera-source" data-source="pet">${icon('paw')} 宠物视角</button></div><div class="camera-view ${source==='pet'?'pet-perspective':''}">${offline?`<div class="camera-offline">${icon('wifi')}<h3>这个视角暂时离线</h3><p>连接设备之后，再来看看它。</p>${button('管理设备','devices','cream')}</div>`:`<canvas id="camera-feed" class="camera-feed-canvas" aria-label="${source==='home'?'家中三维场景视角':'跟随布丁的三维宠物视角'}"></canvas><span class="camera-watermark"><i></i> 画面演示</span><span class="camera-timestamp">12月11日 ${timeNow()}</span><span class="camera-caption">${source==='home'?'布丁的小屋，今天也很温柔':'从布丁的高度，看看它的小世界'}</span>`}</div><div class="camera-bottom">${button(`${icon('camera')} 抓拍瞬间`,'capture','primary',offline?'disabled':'')}${button(`${icon('sound')} 轻声呼唤`,'camera-call','cream',offline||isOffline()?'disabled':'')}</div><p class="camera-controls-note">三维场景演示 · 尚未连接真实摄像头</p>`,{onClose:()=>engine?.closeCamera()});
+  if(!offline&&engine)engine.openCamera($('#camera-feed'),source);
 }
 async function compressPhoto(url,max=900){
   const img=new Image();img.src=url;await img.decode();const ratio=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*ratio);c.height=Math.round(img.height*ratio);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.84);
@@ -241,7 +243,7 @@ async function act(action,element={dataset:{}}){
     case 'scenarios':showScenarios();break;
     case 'set-scenario':scenario=d.scenario;data.collar=scenario!=='offline';persist();updateStatus();closeModal();setRoute('home');toast('演示情境已切换');break;
     case 'pet-touch':react('hug');break;
-    case 'about':openModal('一个能回应牵挂的小世界','小宝的家 · 手机视觉交互 Demo',`<p class="modal-intro">打开小屋，看看它的日常。把牵挂变成回应，把回忆留在身边。</p><div class="theme-note">这一版用高精度小屋渲染图与轻视差呈现场景，重点验证手机视觉和点击流程。项圈、位置、摄像头与互动均为示例。</div><p class="detail-note">新回忆、照护图片与设置只保存在当前浏览器。本版尚未接入可自由旋转的三维模型、真实硬件及真实照片 AI 抠图。</p>`);break;
+    case 'about':openModal('一个能回应牵挂的小世界','小宝的家 · 手机视觉交互 Demo',`<p class="modal-intro">打开小屋，看看它的日常。把牵挂变成回应，把回忆留在身边。</p><div class="theme-note">小屋现在使用实时三维渲染。左右拖动换角度，轻点空地让布丁走过去；布丁也会自己走走、停下来看看。项圈与定位仍为示例数据。</div><p class="detail-note">新回忆、照护图片与设置只保存在当前浏览器。真实硬件与实拍照片 AI 抠图尚未接入。三维柯基模型：<a href="https://vinish.dev/free-3d-models/dogs" target="_blank" rel="noopener noreferrer">Corgi by vinish.dev</a>，CC BY 4.0；三维引擎：Three.js，MIT。</p>`);break;
   }
 }
 document.addEventListener('click',e=>{const routeButton=e.target.closest('[data-route]');if(routeButton){setRoute(routeButton.dataset.route);return;}const actionButton=e.target.closest('[data-action]');if(actionButton&&!actionButton.disabled)act(actionButton.dataset.action,actionButton).catch(err=>{console.error(err);toast('这一步暂时没有完成，请再试一次');});});
@@ -253,7 +255,14 @@ document.addEventListener('submit',e=>{
 function showMore(){openModal('小屋里的小设置','让陪伴，变得刚刚好。',`${option('pen','布置小屋','挑一个喜欢的光影氛围','decorate')}${option('wifi','管理设备','项圈、摄像头与小屋设备','devices')}${option('location','看看它在哪里','位置与安全区域','location')}${option('sun','切换演示情境','体验在线、离线与状态变化','scenarios')}${option('heart','关于这版 Demo','场景与设备能力说明','about')}`);}
 function showScenarios(){openModal('它的小日常','选择一个状态，看看小屋怎样回应。',`<div class="scenario-options">${[['sleep','安静休息','做一个软软的梦'],['active','日常活动','今天也在好好生活'],['offline','设备离线','看看断连后的反馈']].map(([key,title,note])=>`<button class="scenario-option ${scenario===key?'active':''}" data-action="set-scenario" data-scenario="${key}"><strong>${title}</strong><small>${note}</small></button>`).join('')}</div><p class="detail-note">场景为视觉示意，状态由演示数据切换。</p>`);}
 updateStatus();
-engine=createMobileScene({stage:$('#room-stage'),image:$('#room-art')});
+$('#room-stage').addEventListener('room-action',e=>act(e.detail.action));
+try {
+engine=createMobileScene({stage:$('#room-stage'),image:$('#room-art'),onStateChange:value=>{scenario=value;updateStatus();}});
+} catch(error) {
+  console.error(error);
+  $('#room-stage').classList.add('webgl-error');
+  const warning=document.createElement('button');warning.className='scene-loading scene-load-error';warning.textContent='3D 未能打开，点击重新加载';warning.onclick=()=>location.reload();$('#room-stage').append(warning);
+}
 updateStatus();
 art.push('assets/buding-sticker.png');
 const displayed=findMemory(data.displayed);if(displayed?.url)engine.setMemoryPhoto(displayed.url);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6efe3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="小宝的家，打开小屋，看看你的小世界。"><title>小宝的家 · 你的牵挂，有回应</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🐾%3C/text%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/buding-sticker.png"><link rel="stylesheet" href="styles.css"></head><body>  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6efe3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="小宝的家，打开小屋，看看你的小世界。"><title>小宝的家 · 你的牵挂，有回应</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🐾%3C/text%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/buding-sticker.png"><link rel="stylesheet" href="styles.css?v=3d-1"></head><body>  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/><path d="M17 5V3h3v4"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
@@ -32,10 +32,10 @@
   <main class="main-shell">
     <section id="home-page" class="page-view home-screen">
       <div class="room-stage" id="room-stage">
-        <img class="room-art" id="room-art" src="assets/cozy-room.jpg" alt="阳光照进原木色微缩小屋，布丁正在绒毛地毯上休息">
+        <img class="room-art" id="room-art" src="assets/cozy-room.jpg" alt="暖木色宠物小屋，加载后可左右拖动视角，布丁可自由走动">
         <div class="room-shade"></div><div class="sunlight"></div><div class="floating-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <header class="room-header"><div><span class="eyebrow">HOME, SWEET HOME</span><h1><svg class="icon"><use href="#i-home"/></svg><span id="room-name">布丁的小屋</span></h1></div><div class="header-tools"><button class="leaf-counter" data-action="leaves" aria-label="我的小叶子"><svg class="icon"><use href="#i-leaf"/></svg><span id="leaf-count">32</span></button><button class="glass-icon" data-action="more" aria-label="小屋更多设置"><span>···</span></button></div></header>
-        <button class="home-status" data-action="pet"><i></i><span id="room-status-copy">在家 · 正在休息</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+        <button class="home-status" data-action="pet"><i></i><span id="room-status-copy">在家 · 自在溜达</span><svg class="icon"><use href="#i-chevron"/></svg></button>
         <button class="day-switch glass-icon" data-action="toggle-light" aria-label="切换小屋昼夜"><svg class="icon"><use href="#i-sun"/></svg></button>
         <div id="scene-hotspots"><button class="scene-pin memory-pin" data-action="memories"><span class="pin-dot"><svg class="icon"><use href="#i-image"/></svg></span><span>回忆墙</span></button><button class="scene-pin care-pin" data-action="care"><span class="pin-dot"><svg class="icon"><use href="#i-health"/></svg></span><span>照护角</span></button><button class="device-tag" data-action="devices"><i></i><span id="device-tag-copy">饮水器 · 已连接</span></button><button class="pet-touch" data-action="pet-touch" aria-label="轻轻摸摸布丁"></button></div>
         <div class="scene-speech" id="scene-speech">收到你的云抱抱啦 ♡</div><div id="room-particles"></div>
@@ -44,7 +44,7 @@
       </div>
       <section class="home-panel">
         <div class="panel-title-row"><div class="state-label"><i id="live-dot"></i><span id="live-label">项圈在线</span><span class="sync-note" id="sync-note">刚刚同步</span></div><button class="care-reminder" data-action="vaccine"><span>照护提醒</span><i>1</i><svg class="icon"><use href="#i-chevron"/></svg></button></div>
-        <h2 id="pet-state-title">布丁在做一个甜甜的梦</h2><p class="state-description" id="pet-state-subtitle">睡得很安心，像一只软软的小面包。</p>
+        <h2 id="pet-state-title">布丁在小屋里慢慢溜达</h2><p class="state-description" id="pet-state-subtitle">睡得很安心，像一只软软的小面包。</p>
         <div class="pet-metrics"><button data-action="activity"><svg class="icon"><use href="#i-paw"/></svg><span><small>今日活动</small><strong>42<em>分钟</em></strong></span></button><button data-action="sleep"><svg class="icon"><use href="#i-moon"/></svg><span><small>今日休息</small><strong>8<em>小时</em>20<em>分</em></strong></span></button><button data-action="devices"><svg class="icon"><use href="#i-battery"/></svg><span><small>项圈电量</small><strong>82<em>%</em></strong></span></button></div>
         <div class="room-actions"><button class="button button-primary" data-action="camera"><svg class="icon"><use href="#i-eye"/></svg>看一眼</button><button class="button button-cream" data-action="companion"><svg class="icon"><use href="#i-heart"/></svg>陪伴一下</button></div>
       </section>
@@ -55,4 +55,4 @@
   <nav class="mobile-nav" aria-label="底部导航"><button data-route="home" class="active" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span>小屋</span><i></i></button><button data-route="moments"><svg class="icon"><use href="#i-clock"/></svg><span>时光</span><i></i></button><button data-route="mine"><svg class="icon"><use href="#i-user"/></svg><span>我的</span><i></i></button></nav>
 </div>
 <div id="modal-root"></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script type="module" src="app.js"></script></body></html>
+<script type="module" src="app.js?v=3d-1"></script></body></html>
